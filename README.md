@@ -1,64 +1,68 @@
 # Mentoria Cypress API
 
-Suíte de testes de API construída com **Cypress**, **Cucumber (Gherkin)** e arquitetura de **Page Objects**, cobrindo o CRUD de agendamentos (bookings) da API pública [restful-booker](https://restful-booker.herokuapp.com).
+**English** | [Português](README.pt-BR.md)
+
+API test suite built with **Cypress**, **Cucumber (Gherkin)** and a **Page Objects** architecture, covering the bookings CRUD (*agendamentos*) of the public [restful-booker](https://restful-booker.herokuapp.com) API.
+
+> *Mentoria* means "mentorship": this project was built during a mentoring program. The Gherkin scenarios and step definitions are written in Portuguese.
 
 ## Stack
 
 - [Cypress](https://www.cypress.io/)
-- [@badeball/cypress-cucumber-preprocessor](https://github.com/badeball/cypress-cucumber-preprocessor) — suporte a `.feature` (Gherkin)
-- [@bahmutov/cypress-esbuild-preprocessor](https://github.com/bahmutov/cypress-esbuild-preprocessor) — bundling dos steps
-- [@faker-js/faker](https://fakerjs.dev/) — geração de massa de dados
+- [@badeball/cypress-cucumber-preprocessor](https://github.com/badeball/cypress-cucumber-preprocessor) — `.feature` (Gherkin) support
+- [@bahmutov/cypress-esbuild-preprocessor](https://github.com/bahmutov/cypress-esbuild-preprocessor) — step bundling
+- [@faker-js/faker](https://fakerjs.dev/) — test data generation
 
-## Estrutura do projeto
+## Project structure
 
 ```
 cypress/
 ├── e2e/
 │   └── features/
 │       └── agendamento/
-│           ├── cadastrar_agendamento.feature
-│           ├── buscar_agendamento.feature
-│           ├── alterar_agendamento.feature
-│           └── deletar_agendamento.feature
+│           ├── cadastrar_agendamento.feature   # create booking
+│           ├── buscar_agendamento.feature      # get booking
+│           ├── alterar_agendamento.feature     # update booking
+│           └── deletar_agendamento.feature     # delete booking
 ├── support/
-│   ├── pages/                     # Page Objects (encapsulam as chamadas HTTP por recurso)
+│   ├── pages/                     # Page Objects (wrap the HTTP calls per resource)
 │   │   ├── AuthPage.js
 │   │   └── AgendamentoPage.js
 │   ├── step_definitions/
-│   │   ├── common.steps.js        # steps compartilhados (login, cadastro, validação de status)
-│   │   └── agendamento/           # steps específicos de cada fluxo
+│   │   ├── common.steps.js        # shared steps (login, create booking, status validation)
+│   │   └── agendamento/           # steps specific to each flow
 │   ├── utils/
-│   │   └── gera_dados.js          # geração de payloads com Faker
+│   │   └── gera_dados.js          # payload generation with Faker
 │   ├── commands.js
 │   └── e2e.js
 └── fixtures/
     └── agendamento_nome_sem_aspas.txt
 ```
 
-## Arquitetura de Page Objects
+## Page Objects architecture
 
-Como se trata de testes de API (sem DOM), os Page Objects encapsulam as requisições HTTP por recurso em vez de elementos de tela:
+Since these are API tests (no DOM), the Page Objects wrap the HTTP requests per resource instead of screen elements:
 
-- `AuthPage` → autenticação (`/auth`)
-- `AgendamentoPage` → CRUD de agendamentos (`/booking`)
+- `AuthPage` → authentication (`/auth`)
+- `AgendamentoPage` → bookings CRUD (`/booking`)
 
-Os step definitions chamam esses objetos, mantendo os arquivos `.feature` e os steps livres de detalhes de implementação da API.
+The step definitions call these objects, keeping the `.feature` files and the steps free of API implementation details.
 
-## Como rodar
+## How to run
 
-Instalar as dependências:
+Install the dependencies:
 
 ```bash
 npm install
 ```
 
-Rodar os testes em modo headless:
+Run the tests in headless mode:
 
 ```bash
 npm test
 ```
 
-Abrir o Cypress em modo interativo:
+Open Cypress in interactive mode:
 
 ```bash
 npm run cy:open
@@ -66,11 +70,11 @@ npm run cy:open
 
 ## Pipeline (CI)
 
-O workflow [`.github/workflows/cypress.yml`](.github/workflows/cypress.yml) executa a suíte automaticamente em pushes e pull requests para `main`/`master`, publicando screenshots (em falha) e vídeos como artefatos.
+The [`.github/workflows/cypress.yml`](.github/workflows/cypress.yml) workflow runs the suite automatically on pushes and pull requests to `main`/`master`, publishing screenshots (on failure) and videos as artifacts.
 
-## Cenários cobertos
+## Covered scenarios
 
-- **Cadastrar agendamento**: sucesso e payload inválido
-- **Buscar agendamento**: sucesso e agendamento inexistente
-- **Alterar agendamento**: atualização completa dos dados
-- **Deletar agendamento**: sucesso, exclusão duplicada e consulta com token inválido
+- **Create booking**: success and invalid payload
+- **Get booking**: success and non-existent booking
+- **Update booking**: full update of the data
+- **Delete booking**: success, duplicate deletion and lookup with an invalid token
